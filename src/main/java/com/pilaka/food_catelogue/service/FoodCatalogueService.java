@@ -6,6 +6,7 @@ import com.pilaka.food_catelogue.dto.FoodItemDTO;
 import com.pilaka.food_catelogue.dto.Restaurant;
 import com.pilaka.food_catelogue.entity.FoodItem;
 ///import com.pilaka.food_catelogue.mapper.FoodItemMapper;
+import com.pilaka.food_catelogue.mapper.FoodItemMapper;
 import com.pilaka.food_catelogue.repo.FoodItemRepository;
 import org.mapstruct.factory.Mappers;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,8 +28,8 @@ public class FoodCatalogueService {
     @Autowired
     RestTemplate restTemplate;
 //
-//    @Autowired
-//    FoodItemMapper foodItemMapper;
+
+FoodItemMapper foodItemMapper;
 
 //    public ResponseEntity<FoodItemDTO> fetchUserDetailsById(Long fodItemId) {
 //        Optional<FoodItem> fetchedUser = foodItemRepo.findById(fodItemId);
