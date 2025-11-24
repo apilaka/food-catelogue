@@ -28,24 +28,29 @@ public class FoodCatalogueController {
 public String sayHello(){
     return "Welcome to Food menu";
 }
-//
-
     private FoodItemMapper foodItemMapper;
-
-    @Bean
-    public FoodItemMapper getFoodItemMapper() {
-        return foodItemMapper;
-    }
+//
+//    @Bean
+//    public FoodItemMapper getFoodItemMapper() {
+//        return foodItemMapper;
+//    }
 
     @PostMapping("/addFoodItem")
     public ResponseEntity<FoodItemDTO> addFoodItem(@RequestBody FoodItemDTO foodItemDTO){
-        System.out.println("ADDing new food item");
-
-
-foodCatalogueService.addFoodItem(foodItemDTO);
+    System.out.println("ADDing new food item");
+    foodCatalogueService.addFoodItem(foodItemDTO);
         return new ResponseEntity<>(foodItemDTO, HttpStatus.CREATED);
     }
-//
+
+    @PostMapping("/addFoodItemNew")
+    public ResponseEntity<FoodItemDTO> addFoodItemNew(@RequestBody FoodItemDTO foodItemDTO){
+        System.out.println("ADDing new food item");
+        foodCatalogueService.addFoodItemNew(foodItemDTO);
+        return new ResponseEntity<>(foodItemDTO, HttpStatus.CREATED);
+    }
+
+
+
     @GetMapping("/fetchRestaurantAndFoodItemsById/{restaurantId}")
     public ResponseEntity<FoodCataloguePage> fetchRestauDetailsWithFoodMenu(@PathVariable Integer restaurantId){
         FoodCataloguePage foodCataloguePage = foodCatalogueService.fetchFoodCataloguePageDetails(restaurantId);

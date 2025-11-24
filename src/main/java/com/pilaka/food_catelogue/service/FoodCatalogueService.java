@@ -10,8 +10,10 @@ import com.pilaka.food_catelogue.mapper.FoodItemMapper;
 import com.pilaka.food_catelogue.repo.FoodItemRepository;
 import org.mapstruct.factory.Mappers;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Primary;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -27,26 +29,14 @@ public class FoodCatalogueService {
 
     @Autowired
     RestTemplate restTemplate;
-//
 
-FoodItemMapper foodItemMapper;
 
-//    public ResponseEntity<FoodItemDTO> fetchUserDetailsById(Long fodItemId) {
-//        Optional<FoodItem> fetchedUser = foodItemRepo.findById(fodItemId);
-//
-//        if (fetchedUser.isPresent()) {
-//            return new ResponseEntity<>(
-//                    foodItemMapper.mapFoodItemToFoodItemDTO(fetchedUser.get()),
-//                    HttpStatus.OK
-//            );
-//        }
-//
-//        return new ResponseEntity<>(null, HttpStatus.NOT_FOUND);
-//    }
+   @Autowired
+    FoodItemMapper foodItemMapper ;
+
 
     public List<FoodItem> listFoodItems() {
-        System.out.println("listing food items jlkasjdflkjsadl");
-        return foodItemRepo.findAll();
+         return foodItemRepo.findAll();
     }
 
     public FoodCataloguePage fetchFoodCataloguePageDetails(Integer restaurantId) {
@@ -85,6 +75,11 @@ FoodItemMapper foodItemMapper;
         item.setVeg(foodItemDTO.isVeg());
         return foodItemRepo.save(item);
 
+
+    }
+
+    public void addFoodItemNew(FoodItemDTO foodItemDTO) {
+       foodItemRepo.save(foodItemMapper.mapFoodItemDTOToFoodItem(foodItemDTO));
 
     }
 }

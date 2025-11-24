@@ -11,7 +11,7 @@ import org.springframework.context.annotation.ComponentScan;
 import org.springframework.web.client.RestTemplate;
 
 @SpringBootApplication
-@ComponentScan(basePackages = {"com.pilaka"})
+@ComponentScan(basePackages = {"com.pilaka.food_catelogue"})
 public class FoodCatelogueApplication {
 
 	public static void main(String[] args) {
