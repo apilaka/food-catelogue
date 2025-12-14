@@ -25,5 +25,6 @@ public class FoodItem {
     private Long restaurantId;
     @Column(nullable = false, columnDefinition = "INT DEFAULT 0")
     private Long quantity;
+    private String image;
 
 }

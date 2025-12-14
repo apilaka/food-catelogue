@@ -17,23 +17,15 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/food-catelogue")
+@RequestMapping("food-catelogue")
 @CrossOrigin
 public class FoodCatalogueController {
 
     @Autowired
     FoodCatalogueService foodCatalogueService;
 
-@GetMapping
-public String sayHello(){
-    return "Welcome to Food menu";
-}
     private FoodItemMapper foodItemMapper;
-//
-//    @Bean
-//    public FoodItemMapper getFoodItemMapper() {
-//        return foodItemMapper;
-//    }
+
 
     @PostMapping("/addFoodItem")
     public ResponseEntity<FoodItemDTO> addFoodItem(@RequestBody FoodItemDTO foodItemDTO){
@@ -54,6 +46,7 @@ public String sayHello(){
     @GetMapping("/fetchRestaurantAndFoodItemsById/{restaurantId}")
     public ResponseEntity<FoodCataloguePage> fetchRestauDetailsWithFoodMenu(@PathVariable Integer restaurantId){
         FoodCataloguePage foodCataloguePage = foodCatalogueService.fetchFoodCataloguePageDetails(restaurantId);
+       System.out.println(foodCataloguePage.getFoodItemsList());
         return new ResponseEntity<>(foodCataloguePage, HttpStatus.OK);
     }
 //
@@ -67,5 +60,11 @@ public String sayHello(){
     System.out.println("listing food");
         return foodCatalogueService.listFoodItems();
 }
+
+    @GetMapping("/foodItemListByRestaurantId/{id}")
+    public List<FoodItem> foodItemListByRestaurantId(Integer id){
+        System.out.println("listing food");
+        return foodCatalogueService.fetchFoodItemList(id);
+    }
 
 }

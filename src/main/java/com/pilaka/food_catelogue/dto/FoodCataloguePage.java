@@ -17,9 +17,6 @@ public class FoodCataloguePage {
 
     @Autowired
     FoodCatalogueService foodCatalogueService ;
-
-
-
     private List<FoodItem> foodItemsList;
     private Restaurant restaurant;
 }

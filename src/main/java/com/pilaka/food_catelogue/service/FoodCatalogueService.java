@@ -31,38 +31,41 @@ public class FoodCatalogueService {
     RestTemplate restTemplate;
 
 
-   @Autowired
-    FoodItemMapper foodItemMapper ;
 
+   FoodItemMapper foodItemMapper ;
+
+    @Bean
+    public FoodItemMapper getFoodItemMapper() {
+        return foodItemMapper;
+    }
+
+    public FoodCatalogueService(FoodItemMapper foodItemMapper) {
+        this.foodItemMapper = foodItemMapper;
+    }
 
     public List<FoodItem> listFoodItems() {
          return foodItemRepo.findAll();
     }
-
     public FoodCataloguePage fetchFoodCataloguePageDetails(Integer restaurantId) {
         List<FoodItem> foodItemList = fetchFoodItemList(restaurantId);
         Restaurant restaurant = fetchRestaurantDetailsFromRestaurantMS(Long.valueOf(restaurantId));
         return createFoodCataloguePage(foodItemList, restaurant);
     }
-
     private FoodCataloguePage createFoodCataloguePage(List<FoodItem> foodItemList, Restaurant restaurant) {
         FoodCataloguePage foodCataloguePage = new FoodCataloguePage();
         foodCataloguePage.setFoodItemsList(foodItemList);
         foodCataloguePage.setRestaurant(restaurant);
         return foodCataloguePage;
     }
-
     public Restaurant fetchRestaurantDetailsFromRestaurantMS(Long restaurantId) {
         return restTemplate.getForObject(
-                "http://restaurant-service/restaurant/fetchById/" + restaurantId,
+                "http://restaurant-service/restaurant/fetchById/id?id=" + restaurantId,
                 Restaurant.class
         );
     }
-
-    private List<FoodItem> fetchFoodItemList(Integer restaurantId) {
+    public List<FoodItem> fetchFoodItemList(Integer restaurantId) {
         return foodItemRepo.findByRestaurantId(restaurantId);
     }
-
     public FoodItem addFoodItem(FoodItemDTO foodItemDTO){
 
         System.out.println("Adding new food item");
@@ -74,8 +77,6 @@ public class FoodCatalogueService {
         item.setQuantity(foodItemDTO.getQuantity());
         item.setVeg(foodItemDTO.isVeg());
         return foodItemRepo.save(item);
-
-
     }
 
     public void addFoodItemNew(FoodItemDTO foodItemDTO) {

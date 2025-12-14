@@ -17,4 +17,5 @@ public class FoodItemDTO {
     private Long price;
     private Long restaurantId;
     private Long quantity;
+    private String image;
 }
